@@ -1,14 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow</title>
+    <title>GameShelf - Catálogo de Jogos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-    <h1>Bem-vindo ao TaskFlow!</h1>
-    <p>Organize suas tarefas de maneira simples.</p>
+    <header>
+        <h1>GameShelf</h1>
+        <p>Sua coleção de jogos em um só lugar.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Bem-vindo ao GameShelf!</h2>
+            <p>Organize seus jogos, acompanhe seu progresso
+            e mantenha sua coleção sempre atualizada.</p>
+        </section>
+
+        <section>
+            <h2>Minha coleção</h2>
+            <p>Você ainda não cadastrou nenhum jogo.</p>
+        </section>
+    </main>
 
 </body>
 </html>
