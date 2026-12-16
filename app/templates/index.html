@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameShelf - Catálogo de Jogos</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -17,13 +17,31 @@
     <main>
         <section>
             <h2>Bem-vindo ao GameShelf!</h2>
-            <p>Organize seus jogos, acompanhe seu progresso
-            e mantenha sua coleção sempre atualizada.</p>
+            <p>Organize seus jogos e acompanhe sua coleção.</p>
+
+            <a href="{{ url_for('main.cadastrar') }}">
+                <button>+ Cadastrar jogo</button>
+            </a>
         </section>
 
         <section>
             <h2>Minha coleção</h2>
-            <p>Você ainda não cadastrou nenhum jogo.</p>
+
+            {% if games %}
+                <div class="games-container">
+                    {% for game in games %}
+                        <div class="game-card">
+                            <h3>{{ game.name }}</h3>
+                            <p><strong>Gênero:</strong> {{ game.genre }}</p>
+                            <p><strong>Plataforma:</strong> {{ game.platform }}</p>
+                            <p>{{ game.description }}</p>
+                            <p><strong>Status:</strong> {{ game.status }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Você ainda não cadastrou nenhum jogo.</p>
+            {% endif %}
         </section>
     </main>
 

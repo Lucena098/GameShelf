@@ -59,3 +59,64 @@ section p {
         padding-right: 5%;
     }
 }
+
+/* Botões */
+button {
+    background-color: #7545d6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #9568f5;
+}
+
+/* Links */
+a {
+    color: #a98aff;
+    text-decoration: none;
+}
+
+/* Formulários */
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #454562;
+    border-radius: 8px;
+    background-color: #10101a;
+    color: white;
+}
+
+label {
+    color: #c5c5d3;
+}
+
+/* Catálogo */
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.game-card {
+    background-color: #222239;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #7545d6;
+}
+
+.game-card h3 {
+    color: #a98aff;
+    margin-bottom: 12px;
+}
+
+.game-card p {
+    margin-bottom: 8px;
+}
