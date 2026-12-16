@@ -1,14 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow</title>
+    <title>GameShelf - Catálogo de Jogos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-    <h1>Bem-vindo ao TaskFlow!</h1>
-    <p>Organize suas tarefas de maneira simples.</p>
+    <header>
+        <h1>GameShelf</h1>
+        <p>Sua coleção de jogos em um só lugar.</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Bem-vindo ao GameShelf!</h2>
+            <p>Organize seus jogos, acompanhe seu progresso e mantenha sua coleção sempre atualizada.</p>
+
+            <a href="{{ url_for('main.cadastrar') }}">
+                <button type="button">+ Cadastrar jogo</button>
+            </a>
+        </section>
+
+        <!-- Dashboard -->
+        <section>
+            <h2>Dashboard</h2>
+            <p>Resumo da sua coleção de jogos.</p>
+
+            <div class="games-container">
+
+                <div class="game-card">
+                    <h3>Total de jogos</h3>
+                    <p>{{ total_games }}</p>
+                </div>
+
+                <div class="game-card">
+                    <h3>Quero jogar</h3>
+                    <p>{{ want_to_play }}</p>
+                </div>
+
+                <div class="game-card">
+                    <h3>Jogando</h3>
+                    <p>{{ playing }}</p>
+                </div>
+
+                <div class="game-card">
+                    <h3>Concluídos</h3>
+                    <p>{{ completed }}</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Coleção -->
+        <section>
+            <h2>Minha coleção</h2>
+
+            {% if games %}
+                <div class="games-container">
+
+                    {% for game in games %}
+                        <div class="game-card">
+
+                            <h3>{{ game.name }}</h3>
+
+                            <p><strong>Gênero:</strong> {{ game.genre }}</p>
+                            <p><strong>Plataforma:</strong> {{ game.platform }}</p>
+                            <p><strong>Descrição:</strong> {{ game.description or 'Sem descrição.' }}</p>
+
+                            <form method="POST" action="{{ url_for('main.alterar_status', id=game.id) }}">
+
+                                <label for="status-{{ game.id }}">Status:</label>
+
+                                <select name="status" id="status-{{ game.id }}">
+                                    <option value="Quero jogar" {% if game.status == 'Quero jogar' %}selected{% endif %}>Quero jogar</option>
+
+                                    <option value="Jogando" {% if game.status == 'Jogando' %}selected{% endif %}>Jogando</option>
+
+                                    <option value="Concluído" {% if game.status == 'Concluído' %}selected{% endif %}>Concluído</option>
+                                </select>
+
+                                <button type="submit">Atualizar status</button>
+
+                            </form>
+
+                            <div class="game-actions">
+
+                                <a href="{{ url_for('main.editar', id=game.id) }}">
+                                    <button type="button">Editar</button>
+                                </a>
+
+                                <form method="POST" action="{{ url_for('main.excluir', id=game.id) }}">
+                                    <button type="submit">Excluir</button>
+                                </form>
+
+                            </div>
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+                <p>Você ainda não cadastrou nenhum jogo.</p>
+            {% endif %}
+
+        </section>
+
+    </main>
 
 </body>
 </html>
