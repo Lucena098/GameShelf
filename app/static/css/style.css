@@ -143,3 +143,20 @@ label {
 .game-actions form button:hover {
     background-color: #e04b65;
 }
+
+/* Seleção de status */
+select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #7545d6;
+    border-radius: 8px;
+    background-color: #10101a;
+    color: white;
+    cursor: pointer;
+}
+
+.game-card form {
+    margin-top: 12px;
+}

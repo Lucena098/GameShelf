@@ -51,3 +51,17 @@ def excluir(id):
     db.session.commit()
 
     return redirect(url_for('main.index'))
+
+@main.route('/status/<int:id>', methods=['POST'])
+def alterar_status(id):
+    game = Game.query.get_or_404(id)
+
+    novo_status = request.form['status']
+
+    status_validos = ['Quero jogar', 'Jogando', 'Concluído']
+
+    if novo_status in status_validos:
+        game.status = novo_status
+        db.session.commit()
+
+    return redirect(url_for('main.index'))
