@@ -98,7 +98,7 @@ label {
     color: #c5c5d3;
 }
 
-/* Catálogo */
+
 .games-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -120,7 +120,7 @@ label {
 .game-card p {
     margin-bottom: 8px;
 }
-/* Ações dos jogos */
+
 .game-actions {
     display: flex;
     gap: 10px;
@@ -144,7 +144,6 @@ label {
     background-color: #e04b65;
 }
 
-/* Seleção de status */
 select {
     display: block;
     width: 100%;
@@ -161,9 +160,7 @@ select {
     margin-top: 12px;
 }
 
-/* Melhorias visuais - GameShelf */
 
-/* Efeito nos cartões */
 .game-card {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -173,7 +170,7 @@ select {
     box-shadow: 0 8px 20px rgba(130, 80, 255, 0.2);
 }
 
-/* Efeito nos botões */
+
 button {
     transition: background-color 0.3s ease, transform 0.2s ease;
     cursor: pointer;
@@ -184,17 +181,17 @@ button:hover {
     transform: scale(1.03);
 }
 
-/* Melhor organização dos cartões */
+
 .games-container {
     gap: 20px;
 }
 
-/* Melhorias nos títulos */
+
 section h2 {
     margin-bottom: 15px;
 }
 
-/* Responsividade para celulares */
+
 @media (max-width: 600px) {
     header {
         padding: 25px 15px;

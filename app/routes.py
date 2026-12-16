@@ -1,4 +1,3 @@
-
 from flask import Blueprint, render_template, request, redirect, url_for
 from app import db
 from app.models import Game
@@ -10,20 +9,10 @@ main = Blueprint('main', __name__)
 def index():
     games = Game.query.all()
 
-    # Estatísticas do Dashboard
     total_games = Game.query.count()
-
-    want_to_play = Game.query.filter_by(
-        status='Quero jogar'
-    ).count()
-
-    playing = Game.query.filter_by(
-        status='Jogando'
-    ).count()
-
-    completed = Game.query.filter_by(
-        status='Concluído'
-    ).count()
+    want_to_play = Game.query.filter_by(status='Quero jogar').count()
+    playing = Game.query.filter_by(status='Jogando').count()
+    completed = Game.query.filter_by(status='Concluído').count()
 
     return render_template(
         'index.html',
@@ -88,7 +77,6 @@ def excluir(id):
 @main.route('/status/<int:id>', methods=['POST'])
 def alterar_status(id):
     game = Game.query.get_or_404(id)
-
     novo_status = request.form['status']
 
     status_validos = [

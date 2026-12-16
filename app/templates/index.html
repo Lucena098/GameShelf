@@ -4,9 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>GameShelf - Catálogo de Jogos</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 
     <header>
@@ -18,7 +21,11 @@
 
         <section>
             <h2>Bem-vindo ao GameShelf!</h2>
-            <p>Organize seus jogos, acompanhe seu progresso e mantenha sua coleção sempre atualizada.</p>
+
+            <p>
+                Organize seus jogos, acompanhe seu progresso
+                e mantenha sua coleção sempre atualizada.
+            </p>
 
             <a href="{{ url_for('main.cadastrar') }}">
                 <button type="button">+ Cadastrar jogo</button>
@@ -55,35 +62,64 @@
             </div>
         </section>
 
-        <!-- Coleção -->
+        <!-- Minha coleção -->
         <section>
             <h2>Minha coleção</h2>
 
             {% if games %}
+
                 <div class="games-container">
 
                     {% for game in games %}
+
                         <div class="game-card">
 
                             <h3>{{ game.name }}</h3>
 
-                            <p><strong>Gênero:</strong> {{ game.genre }}</p>
-                            <p><strong>Plataforma:</strong> {{ game.platform }}</p>
-                            <p><strong>Descrição:</strong> {{ game.description or 'Sem descrição.' }}</p>
+                            <p>
+                                <strong>Gênero:</strong>
+                                {{ game.genre }}
+                            </p>
 
-                            <form method="POST" action="{{ url_for('main.alterar_status', id=game.id) }}">
+                            <p>
+                                <strong>Plataforma:</strong>
+                                {{ game.platform }}
+                            </p>
 
-                                <label for="status-{{ game.id }}">Status:</label>
+                            <p>
+                                <strong>Descrição:</strong>
+                                {{ game.description or 'Sem descrição.' }}
+                            </p>
+
+                            <form method="POST"
+                                  action="{{ url_for('main.alterar_status', id=game.id) }}">
+
+                                <label for="status-{{ game.id }}">
+                                    Status:
+                                </label>
 
                                 <select name="status" id="status-{{ game.id }}">
-                                    <option value="Quero jogar" {% if game.status == 'Quero jogar' %}selected{% endif %}>Quero jogar</option>
 
-                                    <option value="Jogando" {% if game.status == 'Jogando' %}selected{% endif %}>Jogando</option>
+                                    <option value="Quero jogar"
+                                        {% if game.status == 'Quero jogar' %}selected{% endif %}>
+                                        Quero jogar
+                                    </option>
 
-                                    <option value="Concluído" {% if game.status == 'Concluído' %}selected{% endif %}>Concluído</option>
+                                    <option value="Jogando"
+                                        {% if game.status == 'Jogando' %}selected{% endif %}>
+                                        Jogando
+                                    </option>
+
+                                    <option value="Concluído"
+                                        {% if game.status == 'Concluído' %}selected{% endif %}>
+                                        Concluído
+                                    </option>
+
                                 </select>
 
-                                <button type="submit">Atualizar status</button>
+                                <button type="submit">
+                                    Atualizar status
+                                </button>
 
                             </form>
 
@@ -93,19 +129,25 @@
                                     <button type="button">Editar</button>
                                 </a>
 
-                                <form method="POST" action="{{ url_for('main.excluir', id=game.id) }}">
+                                <form method="POST"
+                                      action="{{ url_for('main.excluir', id=game.id) }}">
+
                                     <button type="submit">Excluir</button>
+
                                 </form>
 
                             </div>
 
                         </div>
+
                     {% endfor %}
 
                 </div>
 
             {% else %}
+
                 <p>Você ainda não cadastrou nenhum jogo.</p>
+
             {% endif %}
 
         </section>

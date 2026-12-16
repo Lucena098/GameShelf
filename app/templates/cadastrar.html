@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar jogo - GameShelf</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>GameShelf</h1>
+        <p>Adicione um novo jogo à sua coleção.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Cadastrar jogo</h2>
+
+            <form method="POST">
+
+                <label for="name">Nome do jogo:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="genre">Gênero:</label>
+                <input type="text" id="genre" name="genre" required>
+
+                <label for="platform">Plataforma:</label>
+                <input type="text" id="platform" name="platform" required>
+
+                <label for="description">Descrição:</label>
+                <textarea id="description" name="description"></textarea>
+
+                <button type="submit">Cadastrar jogo</button>
+
+            </form>
+
+            <p><a href="{{ url_for('main.index') }}">Voltar ao catálogo</a></p>
+        </section>
+    </main>
+
+</body>
+</html>
