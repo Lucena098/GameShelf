@@ -25,3 +25,29 @@ def cadastrar():
         db.session.commit()
         return redirect(url_for('main.index'))
     return render_template('cadastrar.html')
+
+@main.route('/editar/<int:id>', methods=['GET', 'POST'])
+def editar(id):
+    game = Game.query.get_or_404(id)
+
+    if request.method == 'POST':
+        game.name = request.form['name']
+        game.genre = request.form['genre']
+        game.platform = request.form['platform']
+        game.description = request.form['description']
+
+        db.session.commit()
+
+        return redirect(url_for('main.index'))
+
+    return render_template('editar.html', game=game)
+
+
+@main.route('/excluir/<int:id>', methods=['POST'])
+def excluir(id):
+    game = Game.query.get_or_404(id)
+
+    db.session.delete(game)
+    db.session.commit()
+
+    return redirect(url_for('main.index'))

@@ -120,3 +120,26 @@ label {
 .game-card p {
     margin-bottom: 8px;
 }
+/* Ações dos jogos */
+.game-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.game-actions form {
+    margin: 0;
+}
+
+.game-actions button {
+    margin-top: 0;
+}
+
+.game-actions form button {
+    background-color: #c03952;
+}
+
+.game-actions form button:hover {
+    background-color: #e04b65;
+}
