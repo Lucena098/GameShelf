@@ -32,6 +32,37 @@
             </a>
         </section>
 
+        <!-- Dashboard -->
+        <section>
+            <h2>Dashboard</h2>
+            <p>Resumo da sua coleção de jogos.</p>
+
+            <div class="games-container">
+
+                <div class="game-card">
+                    <h3>Total de jogos</h3>
+                    <p>{{ total_games }}</p>
+                </div>
+
+                <div class="game-card">
+                    <h3>Quero jogar</h3>
+                    <p>{{ want_to_play }}</p>
+                </div>
+
+                <div class="game-card">
+                    <h3>Jogando</h3>
+                    <p>{{ playing }}</p>
+                </div>
+
+                <div class="game-card">
+                    <h3>Concluídos</h3>
+                    <p>{{ completed }}</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Minha coleção -->
         <section>
             <h2>Minha coleção</h2>
 
@@ -67,8 +98,7 @@
                                     Status:
                                 </label>
 
-                                <select name="status"
-                                        id="status-{{ game.id }}">
+                                <select name="status" id="status-{{ game.id }}">
 
                                     <option value="Quero jogar"
                                         {% if game.status == 'Quero jogar' %}selected{% endif %}>
@@ -102,9 +132,7 @@
                                 <form method="POST"
                                       action="{{ url_for('main.excluir', id=game.id) }}">
 
-                                    <button type="submit">
-                                        Excluir
-                                    </button>
+                                    <button type="submit">Excluir</button>
 
                                 </form>
 

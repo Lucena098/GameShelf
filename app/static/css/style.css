@@ -98,7 +98,7 @@ label {
     color: #c5c5d3;
 }
 
-/* Catálogo */
+
 .games-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -120,7 +120,7 @@ label {
 .game-card p {
     margin-bottom: 8px;
 }
-/* Ações dos jogos */
+
 .game-actions {
     display: flex;
     gap: 10px;
@@ -144,7 +144,6 @@ label {
     background-color: #e04b65;
 }
 
-/* Seleção de status */
 select {
     display: block;
     width: 100%;
@@ -159,4 +158,66 @@ select {
 
 .game-card form {
     margin-top: 12px;
+}
+
+
+.game-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(130, 80, 255, 0.2);
+}
+
+
+button {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #7545d8;
+    transform: scale(1.03);
+}
+
+
+.games-container {
+    gap: 20px;
+}
+
+
+section h2 {
+    margin-bottom: 15px;
+}
+
+
+@media (max-width: 600px) {
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .games-container {
+        grid-template-columns: 1fr;
+    }
+
+    .game-actions {
+        flex-wrap: wrap;
+    }
+
+    button {
+        max-width: 100%;
+    }
 }

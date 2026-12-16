@@ -3,10 +3,27 @@ from app import db
 from app.models import Game
 
 main = Blueprint('main', __name__)
+
+
 @main.route('/')
 def index():
     games = Game.query.all()
-    return render_template('index.html', games=games)
+
+    total_games = Game.query.count()
+    want_to_play = Game.query.filter_by(status='Quero jogar').count()
+    playing = Game.query.filter_by(status='Jogando').count()
+    completed = Game.query.filter_by(status='Concluído').count()
+
+    return render_template(
+        'index.html',
+        games=games,
+        total_games=total_games,
+        want_to_play=want_to_play,
+        playing=playing,
+        completed=completed
+    )
+
+
 @main.route('/cadastrar', methods=['GET', 'POST'])
 def cadastrar():
     if request.method == 'POST':
@@ -21,10 +38,14 @@ def cadastrar():
             platform=platform,
             description=description
         )
+
         db.session.add(game)
         db.session.commit()
+
         return redirect(url_for('main.index'))
+
     return render_template('cadastrar.html')
+
 
 @main.route('/editar/<int:id>', methods=['GET', 'POST'])
 def editar(id):
@@ -52,13 +73,17 @@ def excluir(id):
 
     return redirect(url_for('main.index'))
 
+
 @main.route('/status/<int:id>', methods=['POST'])
 def alterar_status(id):
     game = Game.query.get_or_404(id)
-
     novo_status = request.form['status']
 
-    status_validos = ['Quero jogar', 'Jogando', 'Concluído']
+    status_validos = [
+        'Quero jogar',
+        'Jogando',
+        'Concluído'
+    ]
 
     if novo_status in status_validos:
         game.status = novo_status
