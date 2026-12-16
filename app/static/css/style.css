@@ -1,0 +1,226 @@
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #10101a;
+    color: #ffffff;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #191929;
+    padding: 30px 8%;
+    border-bottom: 2px solid #7545d6;
+}
+
+header h1 {
+    color: #9b70ff;
+    font-size: 32px;
+}
+
+header p {
+    color: #b8b8c9;
+    margin-top: 8px;
+}
+
+/* Conteúdo principal */
+main {
+    padding: 40px 8%;
+}
+
+section {
+    background-color: #191929;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border: 1px solid #303047;
+}
+
+section h2 {
+    color: #a98aff;
+    margin-bottom: 15px;
+}
+
+section p {
+    color: #c5c5d3;
+    line-height: 1.6;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    header, main {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* Botões */
+button {
+    background-color: #7545d6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #9568f5;
+}
+
+/* Links */
+a {
+    color: #a98aff;
+    text-decoration: none;
+}
+
+/* Formulários */
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #454562;
+    border-radius: 8px;
+    background-color: #10101a;
+    color: white;
+}
+
+label {
+    color: #c5c5d3;
+}
+
+/* Catálogo */
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.game-card {
+    background-color: #222239;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #7545d6;
+}
+
+.game-card h3 {
+    color: #a98aff;
+    margin-bottom: 12px;
+}
+
+.game-card p {
+    margin-bottom: 8px;
+}
+/* Ações dos jogos */
+.game-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.game-actions form {
+    margin: 0;
+}
+
+.game-actions button {
+    margin-top: 0;
+}
+
+.game-actions form button {
+    background-color: #c03952;
+}
+
+.game-actions form button:hover {
+    background-color: #e04b65;
+}
+
+/* Seleção de status */
+select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #7545d6;
+    border-radius: 8px;
+    background-color: #10101a;
+    color: white;
+    cursor: pointer;
+}
+
+.game-card form {
+    margin-top: 12px;
+}
+
+/* Melhorias visuais - GameShelf */
+
+/* Efeito nos cartões */
+.game-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(130, 80, 255, 0.2);
+}
+
+/* Efeito nos botões */
+button {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #7545d8;
+    transform: scale(1.03);
+}
+
+/* Melhor organização dos cartões */
+.games-container {
+    gap: 20px;
+}
+
+/* Melhorias nos títulos */
+section h2 {
+    margin-bottom: 15px;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .games-container {
+        grid-template-columns: 1fr;
+    }
+
+    .game-actions {
+        flex-wrap: wrap;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
